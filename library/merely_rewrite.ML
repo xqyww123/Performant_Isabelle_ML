@@ -1,3 +1,8 @@
+(* OBSOLETE.  Do not use Merely_Rewrite in new code, and move existing callers away from it:
+   measured, it is slower than the system simplifier.  Rewrite with Raw_Simplifier / Simplifier
+   (a fixed simpset, e.g. put_simpset HOL_basic_ss ctxt with the rules needed) instead.  The
+   structure stays only until its last caller is gone. *)
+
 (* Rewriting to a fixpoint with rules indexed by a discrimination net (iNet).
 
    THE NAME IS THE SPECIFICATION.  "Merely" is literal: pick candidate rules out of
