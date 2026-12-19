@@ -44,6 +44,8 @@ ML_file \<open>library/race.ML\<close>
 (* Roundtrip_Syntax: a term printed as text that reads back to the same term;
    needs Interrupt_Family (accounted_timeout.ML). *)
 ML_file \<open>library/roundtrip_syntax.ML\<close>
+(* Fold subterms back to names bound by let and is patterns. *)
+ML_file \<open>library/show_term_bindings.ML\<close>
 
 (* Runtime symbols (Phi_Tool_Symbol): the ML half of HOL/SSymb.thy, here so that
    serializers in Pure-based sessions (Isabelle_RPC) can carry a symbol by its

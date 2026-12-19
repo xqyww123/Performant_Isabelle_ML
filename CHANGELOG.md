@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- `Show_Term_Bindings` (`library/show_term_bindings.ML`): the printer folds subterms back
+  to names bound by `let` or an `is` pattern. On by default (`show_term_bindings`);
+  `declare [[show_term_bindings = false]]` or `Config.put` turns it off.
+  `declare_automatic` lets packages exclude names they bind automatically.
+  Test: `Test/Show_Term_Bindings_Test.thy`.
+
 - `Roundtrip_Syntax` (`library/roundtrip_syntax.ML`): a term printed as text that reads
   back to the same term.  `string_of_term`/`string_of_prop` try the system printer,
   then `show_types`, then `show_types` with `show_sorts`, then an elaborated syntax
