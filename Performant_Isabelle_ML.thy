@@ -2,6 +2,8 @@ theory Performant_Isabelle_ML
   imports Pure
 begin
 
+ML_file \<open>library/optional_feature.ML\<close>
+
 (* From here on, Timeout.apply is the accounted version (see the file). *)
 ML_file \<open>library/accounted_timeout.ML\<close>
 

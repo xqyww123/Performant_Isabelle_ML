@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- `@{optional_feature Example.inc :: \<open>int -> int\<close>}` looks up a patch function
+  by name and type. On stock Isabelle the lookup always returns `NONE`; with the dynamic
+  dispatcher it follows theory imports. Test: `Test/Optional_Feature_Test.thy`.
+
 - `Show_Term_Bindings` (`library/show_term_bindings.ML`): the printer folds subterms back
   to names bound by `let` or an `is` pattern. On by default (`show_term_bindings`);
   `declare [[show_term_bindings = false]]` or `Config.put` turns it off.
