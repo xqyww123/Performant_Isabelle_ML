@@ -19,11 +19,20 @@ fun unavailable _ ((name, pos), source) ctxt =
       then error ("Expected closed ML type for dynamic feature " ^ quote name ^
         Position.here ty_pos)
       else ();
-    val result = ML_Syntax.atomic (" " ^ ty ^ " ") ^ " option";
-  in
-    ML_Antiquotation.value_decl (ML_Context.struct_name ctxt ^ "_unavailable")
-      ("(fn (_: theory) => (NONE : " ^ result ^ "))") ctxt
-  end;
+    (*Resolve names outside the client, but apply K in the body: a function
+      created in the temporary structure can keep its ML_context alive.*)
+    val env_name = ML_Context.struct_name ctxt;
+    val (a, ctxt1) = ML_Context.variant (env_name ^ "_lookup") ctxt;
+    val (k, ctxt2) = ML_Context.variant (env_name ^ "_const") ctxt1;
+    val (n, ctxt') = ML_Context.variant (env_name ^ "_none") ctxt2;
+    val env =
+      "type " ^ a ^ " = Context.theory -> " ^ ML_Syntax.atomic (" " ^ ty ^ " ") ^
+        " Option.option;\n" ^
+      "val " ^ k ^ " = Library.K;\n" ^
+      "val " ^ n ^ " = Option.NONE;\n";
+    fun qualify x = env_name ^ "." ^ x;
+    val body = ML_Syntax.atomic (qualify k ^ " " ^ qualify n ^ " : " ^ qualify a);
+  in (K (env, body), ctxt') end;
 
 in
 
