@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.1 (2026-12-24)
 
 - `@{optional_feature Example.inc :: \<open>int -> int\<close>}` looks up a patch function
   by name and type. On stock Isabelle the lookup always returns `NONE`; with the dynamic
